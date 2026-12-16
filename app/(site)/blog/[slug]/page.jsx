@@ -1,0 +1,37 @@
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
+import { getPost, formatDate } from '@/lib/posts';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) return { title: 'Post not found' };
+  return {
+    title: post.title,
+    description: post.excerpt || 'From the Halfday journal.',
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: { type: 'article', title: post.title, description: post.excerpt || undefined, publishedTime: post.publishedAt },
+  };
+}
+
+export default async function Post({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) notFound();
+  return (
+    <article className="band">
+      <div className="wrap">
+        <a className="back" href="/blog">← All posts</a>
+        <p className="date mono" style={{ color: 'var(--mute)' }}>{formatDate(post.publishedAt)}</p>
+        <h1 className="page-h" style={{ marginTop: 12 }}>{post.title}</h1>
+        {post.excerpt && <p className="page-lead">{post.excerpt}</p>}
+        <div className="doc" style={{ marginTop: 40 }}>
+          {post.body ? <PortableText value={post.body} /> : post.text?.map((t, i) => <p key={i}>{t}</p>)}
+          <p className="note-box">Work out yours: <a href="/#calculator">open the calculator</a>.</p>
+        </div>
+      </div>
+    </article>
+  );
+}

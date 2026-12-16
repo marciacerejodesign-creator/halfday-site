@@ -1,0 +1,18 @@
+# dependencies and builds
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+
+# secrets: never commit these
+.env
+.env*.local
+.dev.vars
+.dev.vars.*
+!.env.example
+
+# system
+.DS_Store
+*.log
+.claude/
