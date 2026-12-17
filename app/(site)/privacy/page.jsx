@@ -14,6 +14,8 @@ export default function Privacy() {
           <h2>What we keep</h2>
           <p>The calculator runs on your device. What you type is saved in your own browser (local storage) so it is still there next time. It is never sent to Halfday.</p>
           <p>If you press Save this receipt, that one rate is saved in your browser too. Clear your browser data and it is gone.</p>
+          <h2>The blog</h2>
+          <p>Journal posts are stored with Sanity, our content system. Reading a post loads it from Sanity. Nothing you type in the calculator goes there.</p>
           <h2>What we don&apos;t do</h2>
           <ul>
             <li>No account needed for the calculator.</li>
