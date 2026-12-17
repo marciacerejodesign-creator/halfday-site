@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], 
 const head = Roboto_Condensed({ subsets: ['latin'], weight: ['700'], variable: '--font-head', display: 'swap' });
 const mono = Space_Mono({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-mono', display: 'swap' });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://halfday.nelsonpina.workers.dev';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
