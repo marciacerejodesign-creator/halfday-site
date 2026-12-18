@@ -1,11 +1,11 @@
 import { Inter, Roboto_Condensed, Space_Mono } from 'next/font/google';
+import { siteUrl } from '@/lib/seo';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' });
 const head = Roboto_Condensed({ subsets: ['latin'], weight: ['700'], variable: '--font-head', display: 'swap' });
 const mono = Space_Mono({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-mono', display: 'swap' });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://halfday.nelsonpina.workers.dev';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

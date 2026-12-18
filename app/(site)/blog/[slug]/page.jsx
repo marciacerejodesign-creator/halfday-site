@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { PortableText } from 'next-sanity';
 import { getPost, formatDate } from '@/lib/posts';
+import { JsonLd, pageMeta, siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,12 +9,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: 'Post not found' };
-  return {
+  return pageMeta({
     title: post.title,
     description: post.excerpt || 'From the Halfday journal.',
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: 'article', title: post.title, description: post.excerpt || undefined, publishedTime: post.publishedAt },
-  };
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function Post({ params }) {
@@ -22,6 +24,17 @@ export default async function Post({ params }) {
   if (!post) notFound();
   return (
     <article className="band">
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt || undefined,
+        datePublished: post.publishedAt,
+        url: `${siteUrl}/blog/${post.slug}`,
+        image: `${siteUrl}/opengraph-image`,
+        author: { '@type': 'Organization', name: 'Halfday', url: siteUrl },
+        publisher: { '@type': 'Organization', name: 'Halfday', url: siteUrl },
+      }} />
       <div className="wrap">
         <a className="back" href="/blog">← All posts</a>
         <p className="date mono" style={{ color: 'var(--mute)' }}>{formatDate(post.publishedAt)}</p>

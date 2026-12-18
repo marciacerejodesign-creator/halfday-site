@@ -1,8 +1,10 @@
-export const metadata = {
-  title: 'Privacy',
+import { pageMeta } from '@/lib/seo';
+
+export const metadata = pageMeta({
+  title: 'Privacy policy',
   description: 'How Halfday handles your numbers: the calculator runs in your browser and nothing you type is sent to us.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 export default function Privacy() {
   return (
