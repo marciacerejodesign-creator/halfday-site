@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Put title, description and social tags in <head> for every visitor. By default
+  // Next streams them into <body> on dynamic pages, where some SEO tools miss them.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [{
       source: '/:path*',
