@@ -255,11 +255,11 @@ export default function Ledger() {
         <div className="wrap split">
           <div><h2 className="sec-h" id="how-title">How Halfday works</h2><p className="lead">Three lines in a ledger. That&apos;s the whole maths.</p></div>
           <div className="ledger" role="table" aria-label="How your day rate is worked out">
-            <div className="lrow th" role="row"><span>LINE</span><span>DESCRIPTION</span><span>AMOUNT</span></div>
-            <div className="lrow" role="row"><span className="no">01</span><div><h3>Take home.</h3><p>What you keep. After the business is paid.</p></div><span className="amt" id="l-goal" /></div>
-            <div className="lrow" role="row"><span className="no">02</span><div><h3>Costs.</h3><p>Software. Gear. The accountant. It all counts.</p></div><span className="amt" id="l-costs" /></div>
-            <div className="lrow dbl" role="row"><span className="no">03</span><div><h3>Real days.</h3><p>Not 52 weeks. Holidays are real. <span className="mono" id="l-formula" /></p></div><span className="amt" id="l-days" /></div>
-            <div className="lrow total" role="row"><span className="no">=</span><h3>Your day rate</h3><span className="amt" id="l-rate" /></div>
+            <div className="lrow th" role="row"><span role="columnheader">LINE</span><span role="columnheader">DESCRIPTION</span><span role="columnheader">AMOUNT</span></div>
+            <div className="lrow" role="row"><span className="no" role="cell">01</span><div role="cell"><h3>Take home.</h3><p>What you keep. After the business is paid.</p></div><span className="amt" role="cell" id="l-goal" /></div>
+            <div className="lrow" role="row"><span className="no" role="cell">02</span><div role="cell"><h3>Costs.</h3><p>Software. Gear. The accountant. It all counts.</p></div><span className="amt" role="cell" id="l-costs" /></div>
+            <div className="lrow dbl" role="row"><span className="no" role="cell">03</span><div role="cell"><h3>Real days.</h3><p>Not 52 weeks. Holidays are real. <span className="mono" id="l-formula" /></p></div><span className="amt" role="cell" id="l-days" /></div>
+            <div className="lrow total" role="row"><span className="no" role="cell">=</span><div role="cell"><h3>Your day rate</h3></div><span className="amt" role="cell" id="l-rate" /></div>
           </div>
         </div>
       </section>
