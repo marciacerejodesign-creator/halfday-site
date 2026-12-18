@@ -1,6 +1,6 @@
 import { getPosts } from '@/lib/posts';
+import { siteUrl as base } from '@/lib/seo';
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://halfday.nelsonpina.workers.dev';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap() {
