@@ -12,6 +12,12 @@ const nextConfig = {
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       ],
+    }, {
+      // Previews (staging.halfday.marciacerejo.me and friends) stay out of search results.
+      // Cloudflare only adds this header on workers.dev previews, not on custom domains.
+      source: '/:path*',
+      missing: [{ type: 'host', value: 'halfday.marciacerejo.me' }],
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
     }];
   },
 };

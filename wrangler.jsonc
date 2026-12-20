@@ -3,13 +3,19 @@
   "name": "halfday",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
-  // Served only on the custom domain. workers.dev and per-version preview URLs
-  // are off, matching the Cloudflare dashboard, so a deploy doesn't turn them back on.
+  // Served only on the custom domain: production at halfday.marciacerejo.me, and
+  // branch Previews at <branch>.halfday.marciacerejo.me (staging → staging.halfday...).
+  // workers.dev and its preview URLs stay off, so a deploy doesn't turn them back on.
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "halfday.marciacerejo.me", "custom_domain": true }],
+  "routes": [{ "pattern": "halfday.marciacerejo.me", "custom_domain": true, "previews_enabled": true }],
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "halfday" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Settings for branch Previews (they don't inherit the ones above). The site has no
+  // secrets or storage; the self-reference binding is only used for page revalidation.
+  "previews": {
+    "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "halfday" }]
+  }
 }
