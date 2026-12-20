@@ -34,13 +34,13 @@ Connect the GitHub repo in the Cloudflare dashboard: Workers & Pages > Create > 
 
 - Build command: `npx opennextjs-cloudflare build`
 - Deploy command: `npx opennextjs-cloudflare deploy`
-- Non-production branch deploy command: `npx opennextjs-cloudflare upload` (uploads a new version without making it live)
-- Domain: only `halfday.marciacerejo.me` (set in `wrangler.jsonc`). The workers.dev address and preview URLs are off.
+- Preview command (every branch except `main`): `npx wrangler preview`
+- Domain: only `halfday.marciacerejo.me` (set in `wrangler.jsonc`). Branch Previews get `<branch>.halfday.marciacerejo.me`, so `staging` is at https://staging.halfday.marciacerejo.me. The workers.dev address is off.
 - Build variables: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`
 
 ## Staging
 
-Changes go on the `staging` branch first. Push it and check that the Cloudflare build passes, then merge into `main`. Preview URLs are off, so check the change locally with `npm run preview` before merging.
+Changes go on the `staging` branch first. Push it, check the change on https://staging.halfday.marciacerejo.me (search engines are told not to index it), then merge into `main`.
 
 ## Secrets
 
