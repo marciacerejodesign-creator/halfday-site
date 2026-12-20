@@ -1,4 +1,4 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://halfday.nelsonpina.workers.dev';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://halfday.marciacerejo.me';
 
 const image = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Stop undercharging. Halfday, the day rate app for freelancers.' };
 
