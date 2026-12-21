@@ -11,7 +11,10 @@ export default function Footer() {
           <li><a href="/blog">Blog</a></li>
           <li><a href="/privacy">Privacy</a></li>
         </ul>
-        <p className="fine">A calculator, not financial advice. Your numbers stay in your browser. Plans are billed in US dollars.</p>
+        <div className="base">
+          <p className="fine">A calculator, not financial advice. Your numbers stay in your browser. Plans are billed in US dollars.</p>
+          <p className="credit">Designed by Marcia Cerejo</p>
+        </div>
       </div>
     </footer>
   );

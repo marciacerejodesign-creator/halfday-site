@@ -189,7 +189,9 @@ footer .line{font:700 22px/1.2 var(--head)}
 footer ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:15px}
 footer ul a{text-decoration:none}
 footer ul a:hover{text-decoration:underline}
-footer .fine{flex-basis:100%;font-size:13px;color:var(--mute)}
+footer .base{flex-basis:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap}
+footer .fine{font-size:13px;color:var(--mute)}
+footer .credit{font:400 13px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ---- added for the shipped site ---- */
